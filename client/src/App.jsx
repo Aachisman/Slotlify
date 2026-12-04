@@ -14,7 +14,7 @@ function App() {
 
   return (
     <main>
-      <h1>Slotly</h1>
+      <h1>Slotlify</h1>
       <p>Backend status: {status}</p>
     </main>
   )
