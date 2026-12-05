@@ -8,12 +8,12 @@ function errorHandler(err,req,res,next){
     }
 
     if(err instanceof AppError){
-        return res.status(err.statusCode).json({error:err.message});
+        return res.status(500).json({error:err.message});
     }
     console.error(err);
     res.status(500).json({
     error:"something went wrong",
-    ...(config.nodeenv === "development" && {details:err.message}),
+    ...(config.nodeEnv === "development" && {details:err.message}),
 });
 
 }
