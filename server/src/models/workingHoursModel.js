@@ -28,3 +28,11 @@ export async function replaceWorkingHours(days) {
     client.release();
   }
 }
+
+export async function findWorkingHoursForWeekday(weekday) {
+  const { rows } = await pool.query(
+    "SELECT start_time, end_time FROM working_hours WHERE weekday = $1",
+    [weekday],
+  );
+  return rows[0] ?? null;
+}

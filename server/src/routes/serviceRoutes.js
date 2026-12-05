@@ -10,6 +10,7 @@ import {
   addService,
   editService,
 } from "../controllers/serviceController.js";
+import { getServiceSlots } from "../controllers/serviceController.js";
 
 const router = Router();
 
@@ -30,5 +31,5 @@ router.patch(
 
 // Public
 router.get("/:id", validate(idParamSchema, "params"), getService);
-
+router.get("/:id/slots", validate(idParamSchema, "params"), getServiceSlots);
 export default router;

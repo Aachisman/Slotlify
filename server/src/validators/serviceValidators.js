@@ -44,3 +44,6 @@ export const updateServiceSchema = createServiceSchema
 export const serviceSearchSchema = z.object({
   search: z.string().trim().max(100, "is too long").optional(),
 });
+export const slotQuerySchema = z.object({
+  date: z.iso.date({ error: "must be a date like 2026-12-07" }),
+});

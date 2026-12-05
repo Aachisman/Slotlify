@@ -7,7 +7,9 @@ const config = {
   nodeEnv: process.env.NODE_ENV || "development",
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
-
+  businessTimeZone: process.env.BUSINESS_TZ || "Asia/Kolkata",
+  slotStepMinutes: Number(process.env.SLOT_STEP_MINUTES) || 15,
+  maxDaysAhead: Number(process.env.MAX_DAYS_AHEAD) || 60,
 };
 
 if (!config.databaseUrl) {
