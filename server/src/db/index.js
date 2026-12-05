@@ -1,7 +1,12 @@
 import pg from "pg";
+import config from "../config.js";
 
 const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: config.databaseUrl,
+});
+
+pool.on("error", (err)=>{
+  console.log(err.message);
 });
 
 export default pool;
