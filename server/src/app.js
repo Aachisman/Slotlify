@@ -7,6 +7,8 @@ import errorHandler from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
 import serviceRoutes from "./routes/serviceRoutes.js";
 import workingHoursRoutes from "./routes/workingHoursRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
+
 
 const app = express();
 
@@ -17,6 +19,7 @@ app.use("/api/health", healthrouter);
 app.use("/api/auth", authRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/working-hours", workingHoursRoutes);
+app.use("/api/bookings", bookingRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
