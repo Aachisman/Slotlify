@@ -49,7 +49,8 @@ export async function addBooking(req, res) {
     });
   } catch (err) {
     // 23P01 = PostgreSQL "exclusion constraint violation"
-    if (err.code === "23P01") {
+    // 40P01 = PostgreSQL "serialization failure"
+    if (err.code === "23P01" || err.code === "40P01") {
       throw new AppError(409, "Sorry, this slot was just booked by someone else");
     }
     throw err;
