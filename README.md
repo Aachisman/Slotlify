@@ -1,13 +1,10 @@
 # Slotlify – Clinic Appointment Booking
 
-[![CI/CD](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/ci-cd.yml)
+[![CI/CD](https://github.com/Aachisman/Slotlify/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Aachisman/Slotlify/actions/workflows/ci-cd.yml)
 
 An online booking app for a small clinic. Patients pick a service, see the free times and book an appointment. The clinic manages services, opening hours and bookings.
 
 **Live demo:** https://slotlify.onrender.com
-*(Free hosting: the first load can take about a minute.)*
-
-![Booking page](docs/screenshots/booking.png)
 
 ## Features
 
