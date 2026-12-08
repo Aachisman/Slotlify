@@ -10,7 +10,8 @@
     "seed": "node src/db/seed.js",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "migrate": "node src/db/migrate.js"
   },
   "keywords": [],
   "author": "",
