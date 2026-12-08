@@ -2,7 +2,7 @@ import config from "../config.js";
 import AppError from "../utils/AppError.js";
 
 
-function errorHandler(err,req,res,next){
+function errorHandler(err,req,res,_next){
     if(err.type === "entity.parse.failed"){
         return res.status(400).json({error:"Request body is not valid JSON"});
     }
