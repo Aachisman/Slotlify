@@ -82,4 +82,58 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: docker build -t slotlify-server ./server
-      - run: docker build -t slotlify-client ./client                
+      - run: docker build -t slotlify-client ./client
+      
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://slotlify.onrender.com
+    env:
+      API_URL: https://slotlify-api.onrender.com
+      WEB_URL: https://slotlify.onrender.com
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install server packages
+        run: npm ci
+        working-directory: server
+
+      - name: Run database migrations
+        run: npm run migrate
+        working-directory: server
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+
+      - name: Deploy backend
+        run: curl --fail -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+
+      - name: Deploy frontend
+        run: curl --fail -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_WEB }}
+
+      - name: Smoke test - wait for the new backend version
+        run: |
+          for i in $(seq 1 30); do
+            body=$(curl -s --max-time 90 "$API_URL/api/health" || true)
+            echo "Attempt $i: $body"
+            if echo "$body" | grep -q "\"version\":\"$GITHUB_SHA\"" \
+               && echo "$body" | grep -q '"database":"connected"'; then
+              echo "New version is live and connected to the database"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "The new version did not become healthy within 10 minutes"
+          exit 1
+
+      - name: Smoke test - frontend responds
+        run: curl --fail --max-time 90 -s "$WEB_URL" | grep -q '<div id="root">'                    
