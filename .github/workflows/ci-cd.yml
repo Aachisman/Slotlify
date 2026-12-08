@@ -74,4 +74,12 @@ jobs:
       - run: npm ci
         working-directory: server
       - run: npm test
-        working-directory: server        
+        working-directory: server
+
+  build:
+    needs: [test-server, test-client]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t slotlify-server ./server
+      - run: docker build -t slotlify-client ./client                
